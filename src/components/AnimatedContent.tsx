@@ -92,7 +92,9 @@ const AnimatedContent = ({
     const el = ref.current;
     if (!el) return undefined;
 
-    let scroller: Element | string | null = container || document.getElementById('snap-main-container') || null;
+    // patched: dropped the registry's '#snap-main-container' default — that element
+    // does not exist here, so the scroller falls back to the window.
+    let scroller: Element | string | null = container || null;
     if (typeof scroller === 'string') scroller = document.querySelector(scroller);
 
     const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;

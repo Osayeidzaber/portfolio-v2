@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic"
 import Link from "next/link"
-import { useState, useSyncExternalStore } from "react"
+import { useEffect, useRef, useState, useSyncExternalStore } from "react"
 
 import JellyRadio from "@/components/JellyRadio"
 import SpecularButton from "@/components/SpecularButton"
@@ -50,6 +50,21 @@ export function Playground({ veilImage }: { veilImage: string }) {
   const [seed, setSeed] = useState(0)
   const [labOpen, setLabOpen] = useState(false)
   const font = useBodyFont()
+
+  // Opening/closing the lab changes the page height; ScrollTrigger positions
+  // below the fold must be recomputed once the new layout settles.
+  const firstRun = useRef(true)
+  useEffect(() => {
+    if (firstRun.current) {
+      firstRun.current = false
+      return
+    }
+    const timer = window.setTimeout(() => {
+      void import("gsap/ScrollTrigger").then(({ ScrollTrigger }) => ScrollTrigger.refresh())
+    }, 300)
+    return () => window.clearTimeout(timer)
+  }, [labOpen])
+
   const meta = MODES.find((m) => m.value === mode)!
   const t = amount / 100
 

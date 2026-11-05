@@ -4,6 +4,7 @@ import { Suspense } from "react"
 import { About } from "@/components/site/about"
 import { Hero } from "@/components/site/hero"
 import { Ribbon } from "@/components/site/ribbon"
+import { ScrollRefresh } from "@/components/site/scroll-refresh"
 import { Work } from "@/components/site/work"
 import { visible } from "@/lib/content/read"
 import { siteUrl } from "@/lib/env"
@@ -115,6 +116,7 @@ export function HomeView({ content, github }: { content: SiteContent; github: Gi
       <Suspense>
         {sections.contact && <Contact profile={profile} contact={content.contact} />}
       </Suspense>
+      <ScrollRefresh />
     </>
   )
 }

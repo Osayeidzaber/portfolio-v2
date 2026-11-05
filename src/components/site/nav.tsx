@@ -135,8 +135,6 @@ export function Nav({
             </ul>
           </nav>
 
-          <div className="hidden md:block"><EffectsToggle /></div>
-
           <button
             ref={menuButton}
             type="button"

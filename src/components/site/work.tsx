@@ -35,7 +35,7 @@ function StripFallback({ items, active, onPick }: { items: ProjectView[]; active
           )}
         >
           {/* eslint-disable-next-line @next/next/no-img-element -- same-origin route output, sized by CSS */}
-          <img src={p.image} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover object-top" />
+          <img src={p.image} alt={`${p.title} preview`} loading="lazy" className="absolute inset-0 h-full w-full object-cover object-top" />
           <span className="absolute inset-x-0 bottom-0 bg-black/90 p-4 text-left text-[28px] font-bold tracking-[-0.03em]">{p.title}</span>
         </button>
       ))}
