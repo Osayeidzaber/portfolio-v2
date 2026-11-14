@@ -197,7 +197,7 @@ export async function designedInvoicePdf(invoice: Invoice, design: Exclude<Invoi
     if (compact && showRates) {
       text(String(item.quantity), right - 206, start, 9, mono, muted)
       text(amount(item.unitPrice), right - 103, start, fit(amount(item.unitPrice), 8.5, 87, mono), mono, muted, "right")
-    } else if (showRates) text(`${item.quantity} × ${amount(item.unitPrice)}`, left + 23, start + rows.length * 16 + 2, 7.5, mono, muted)
+    } else if (showRates) text(`${item.quantity} × ${amount(item.unitPrice)}`, left + 23, start + rows.length * 16 + 1, 9, mono, fg)
     y += height; line(y - 10)
   }
 

@@ -32,7 +32,7 @@ function WorkspaceInner() {
   const [tab, setTab] = useState<Tab>("overview")
   const [previewOnly, setPreviewOnly] = useState(false)
   const [busy, setBusy] = useState(true)
-  const [message, setMessage] = useState<{ text: string; error: boolean } | null>(null)
+  const [message, setMessage] = useState<{ text: string; error: boolean; reload?: boolean } | null>(null)
   const [editor, setEditor] = useState<{ id: string | null; initial?: InvoiceInput; mode?: "email"; revision?: number; emailDraft?: EmailComposition } | null>(null)
   const [unsaved, setUnsaved] = useState(false)
   const [sort, setSort] = useState("recent")
@@ -44,8 +44,8 @@ function WorkspaceInner() {
     try {
       const result = await loadWorkspace()
       if (result.ok) { setState(result); setToday(new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Dhaka" })) }
-      else setMessage({ text: result.error, error: true })
-    } catch { setMessage({ text: "The workspace could not be loaded. Check your connection and reload.", error: true }) }
+      else setMessage({ text: result.error, error: true, reload: true })
+    } catch { setMessage({ text: "The workspace could not be loaded. Check your connection and reload.", error: true, reload: true }) }
     finally { setBusy(false) }
   }, [])
   useEffect(() => {
@@ -53,8 +53,8 @@ function WorkspaceInner() {
     loadWorkspace().then((result) => {
       if (!active) return
       if (result.ok) { setState(result); setToday(new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Dhaka" })) }
-      else setMessage({ text: result.error, error: true })
-    }).catch(() => { if (active) setMessage({ text: "The workspace could not be loaded. Reload to try again.", error: true }) }).finally(() => { if (active) setBusy(false) })
+      else setMessage({ text: result.error, error: true, reload: true })
+    }).catch(() => { if (active) setMessage({ text: "The workspace could not be loaded. Reload to try again.", error: true, reload: true }) }).finally(() => { if (active) setBusy(false) })
     return () => { active = false }
   }, [])
   const go = async (next: Tab) => { if (unsaved && !(await confirm({ title: "Leave this invoice?", body: "Your latest changes have not been saved to the ledger.", confirm: "Leave without saving" }))) return; setTab(next); setEditor(null); setSearch(""); setStatus("all"); setMessage(null) }
@@ -62,14 +62,14 @@ function WorkspaceInner() {
     setBusy(true); setMessage(null)
     try {
       const result = await request()
-      if (!result.ok) { setMessage({ text: result.error, error: true }); return result }
+      if (!result.ok) { setMessage({ text: result.error, error: true, reload: Boolean(result.conflict) }); return result }
       setState((current) => current ? { ...current, snapshot: result.snapshot } : current)
       setMessage({ text: success, error: false })
       after?.(result.snapshot)
       return { ok: true as const }
     } catch {
       const error = "The connection was interrupted. Reload to check the saved state before trying again."
-      setMessage({ text: error, error: true })
+      setMessage({ text: error, error: true, reload: true })
       return { ok: false as const, error }
     }
     finally { setBusy(false) }
@@ -90,7 +90,7 @@ function WorkspaceInner() {
     <aside className="oz-sidebar"><Link href="/oz-studio" className="oz-wordmark" aria-label="OZ Studio public page">OZ<span>STUDIO</span></Link><p className="oz-label oz-sidebar-label">THE INVOICE DESK</p><nav aria-label="OZ Studio workspace">{tabs.map((item, index) => <button key={item.id} type="button" aria-current={tab === item.id ? "page" : undefined} onClick={() => go(item.id)}><span aria-hidden>0{index + 1}</span>{item.label}</button>)}</nav><div className="oz-sidebar-bottom"><Link href="/oz-studio">View studio ↗</Link><Link href="/admin">Portfolio editor ↗</Link><form action={logoutAction} onSubmit={() => { try { clearAllInvoiceRecovery(localStorage) } catch {} }}><button type="submit">Sign out</button></form></div></aside>
     <div className="oz-desk"><header className="oz-desk-top"><span className="oz-label">OZ / INVOICE DESK / {tab.toUpperCase()}</span><div className="oz-desk-top-actions">{data && <QuickActions invoices={data.invoices} onCreate={() => void create()} onNavigate={(next) => void go(next)} onOpen={(id) => void openInvoice(id)} />}<Link href="/oz-studio" className="oz-status-dot">View public studio ↗</Link></div></header><main className="oz-desk-main">
       {previewOnly && <p className="oz-notice">PDF designer mode. You can preview and download a custom invoice; this draft is not saved. Connect private storage to save records or send email.</p>}
-      {message && <div className="oz-notice" role={message.error ? "alert" : "status"}><button type="button" aria-label="Dismiss message" onClick={() => setMessage(null)}>×</button>{message.text}{message.error && <div><button className="oz-small-button" disabled={busy} onClick={load}>Reload workspace</button></div>}</div>}
+      {message && <div className="oz-notice" role={message.error ? "alert" : "status"}><button type="button" aria-label="Dismiss message" onClick={() => setMessage(null)}>×</button>{message.text}{message.reload && <div><button className="oz-small-button" disabled={busy} onClick={load}>Reload workspace</button></div>}</div>}
       {!state ? <div className="oz-panel"><h1 style={{ fontSize: 32 }}>Your work, on paper.</h1><p role="status">{busy ? "Opening invoice desk…" : "The workspace could not be loaded. Try reloading above."}</p></div> : state.mode === "unconfigured" && !previewOnly ? <><Heading label="START HERE" title="Your invoice desk awaits." description="Your public studio is ready. Connect private storage to save and send invoices securely." /><Setup emailReady={state.email.ready} onPreview={() => { setState({ ...state, snapshot: { data: emptyStudio(), sha: null } }); setPreviewOnly(true); setTab("invoices"); setEditor({ id: null }) }} /></> : data && <>
         {editor ? <InvoiceEditor key={`${editor.id || "new-invoice"}-${editor.mode || "edit"}-${editor.revision || 0}`} initialEmail={editor.emailDraft} initialMode={editor.mode} data={data} invoice={selectedInvoice} initial={editor.initial} onUnsavedChange={setUnsaved} today={today} busy={busy} persistenceEnabled={!previewOnly} emailReady={state.email.ready && !previewOnly} sender={state.email.sender} onCheckEmail={(id) => void action(() => checkEmailStatusAction(id, snapshot!.sha), "Latest email status checked with Resend.")} onSave={saveInvoice} onSend={(id, pdf, composition) => action(() => sendInvoiceAction(id, snapshot!.sha, pdf, composition), "Invoice accepted by the email provider. Track delivery in your provider dashboard.")} onIssue={(id) => void action(() => issueInvoiceAction(id, snapshot!.sha), "Invoice issued. You can download it, send it, or record payment.")} onStatus={(id, next, payment) => void action(() => changeInvoiceStatus(id, next, snapshot!.sha, payment), next === "paid" ? "Full payment recorded." : "Invoice voided.")} onClose={() => setEditor(null)} /> : <>
           {tab === "overview" && <><Heading label="THE BIG PICTURE" title="Good work. Clear accounts." description="Create a custom invoice, check the PDF, and send it when it is ready." action={<button className="oz-button oz-button-light" onClick={create}>+ Create invoice</button>} />

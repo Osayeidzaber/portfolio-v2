@@ -163,13 +163,12 @@
 @media(max-width:900px) {
   .oz-edit-layout { display:flex; flex-direction:column; }
   .oz-edit-layout>.oz-form { width:100%; }
-  .oz-live-preview { order:-1; width:100%; top:0; z-index:5; }
-  .oz-live-sheet { max-height:30svh; padding:10px; }
-  .oz-live-preview-header { padding:8px 14px 0; }
+  .oz-live-preview { order:1; position:static; width:100%; }
+  .oz-live-sheet { max-height:70svh; padding:10px; }
+  .oz-live-preview-header { padding:14px 14px 0; }
   .oz-live-preview-total { padding:8px 14px 12px; }
   .oz-live-preview-footer { padding:4px 14px; }
-  .oz-live-preview-footer p { max-width:180px; }
-  .oz-edit-layout input,.oz-edit-layout textarea,.oz-edit-layout select { scroll-margin-top:calc(30svh + 180px); }
+  .oz-live-preview-footer p { max-width:none; }
   .oz-live-paper .oz-paper-parties { grid-template-columns:1fr 1fr; }
 }
 .oz-email-receipt { padding:18px; border:1px solid #444; background:#0a0a0a; margin-bottom:22px; overflow-wrap:anywhere; }
@@ -314,3 +313,16 @@
 @media(max-width:900px) { .oz-editor-email { display:block; } .oz-editor-email>.oz-review { position:static; margin-top:24px; } .oz-editor-email> :not(.oz-email-content):not(.oz-review) { margin-bottom:20px; } .oz-report-values { grid-template-columns:1fr; } .oz-report-values .oz-panel { display:grid; grid-template-columns:1fr auto; gap:12px; align-items:center; } .oz-report-values strong { margin:0; font-size:27px; } .oz-report-values .oz-form-hint { grid-column:1/-1; } }
 @media(max-width:640px) { .oz-workspace .oz-desk-top { padding:12px 16px; } .oz-workspace .oz-desk-top>.oz-label { max-width:110px; line-height:1.8; } .oz-desk-top-actions>.oz-status-dot { display:none; } .oz-quick-trigger { gap:12px; padding:8px 10px; } .oz-quick-trigger kbd { font-size:8px; } .oz-workspace .oz-desk-main { padding:24px 16px; } .oz-workspace .oz-desk-heading h1 { font-size:32px; } .oz-workspace .oz-desk-heading { gap:20px; } .oz-workspace .oz-filter-row { padding:16px; gap:16px; } .oz-workspace .oz-filter-row label { width:100%; } .oz-workspace .oz-panel { padding:20px 16px; } .oz-settings-nav a { flex:1 1 42%; text-align:center; padding:12px 8px; font-size:11px; } .oz-quick-trigger span { font-size:10px; } .oz-command-dialog { padding:20px 16px; } .oz-command-top h2 { font-size:21px; } .oz-command-top { gap:12px; } .oz-chart-values { grid-template-columns:repeat(2,minmax(0,1fr)); } .oz-payment-chart { gap:8px; } .oz-report-toolbar { gap:14px; } .oz-report-toolbar label { width:100%; } .oz-report-toolbar :is(input,select) { width:100%; } .oz-report-toolbar .oz-button { width:100%; } .oz-workspace .oz-row-actions { justify-content:flex-start; } .oz-client-lookup { padding:14px; } }
 @media(prefers-reduced-motion:reduce) { .oz-workspace .oz-sidebar nav button { transition:none; } }
+
+/* Invoice desk tidy-up: notices, toolbars, back link, review panel, recovery box. */
+.oz-invoice-editor { width:100%; }
+.oz-invoice-editor>.oz-review { width:100%; box-sizing:border-box; }
+.oz-editor-email>.oz-small-button:first-child,.oz-invoice-editor>.oz-small-button:first-child { justify-self:start; align-self:flex-start; padding:0; min-height:36px; margin-bottom:12px; text-align:left; }
+.oz-notice::after { content:""; display:block; clear:both; }
+.oz-notice>button[aria-label="Dismiss message"] { margin:-6px -8px 0 12px; min-width:32px; }
+.oz-notice .oz-small-button { float:none; min-height:36px; margin-top:6px; padding:0; }
+.oz-pdf-toolbar .oz-row-actions { align-items:center; flex-wrap:wrap; gap:8px 18px; }
+.oz-pdf-toolbar a.oz-small-button,.oz-pdf-toolbar button.oz-small-button { display:inline-flex; align-items:center; }
+.oz-recovery { padding:12px 16px; margin:0 0 18px; }
+.oz-recovery .oz-check { min-height:36px; margin-bottom:2px; }
+.oz-recovery p { margin-bottom:4px; }

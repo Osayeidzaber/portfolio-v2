@@ -105,9 +105,11 @@ export function money(amount: number, currency: Currency) {
   return new Intl.NumberFormat("en-GB", { style: "currency", currency, currencyDisplay: "code" }).format(amount / 100)
 }
 
-export function toMinor(value: string): number {
-  if (!/^\d+(\.\d{0,2})?$/.test(value)) throw new Error("Enter an amount with up to two decimal places.")
-  const [whole, decimals = ""] = value.split(".")
+export function toMinor(input: string): number {
+  // People type "2,000" or " 1 500.50 ": accept properly grouped thousands separators.
+  const value = input.trim().replace(/(?<=\d)[ ](?=\d{3}(\D|$))/g, "")
+  if (!/^(\d{1,3}(,\d{3})+|\d+)(\.\d{0,2})?$/.test(value)) throw new Error("Enter an amount with up to two decimal places, like 2000 or 2,000.50.")
+  const [whole, decimals = ""] = value.replace(/,/g, "").split(".")
   const result = Number(whole) * 100 + Number(decimals.padEnd(2, "0"))
   if (!Number.isSafeInteger(result) || result > 100_000_000) throw new Error("Amount is too large.")
   return result
