@@ -10,6 +10,7 @@ import { visible } from "@/lib/content/read"
 import { siteUrl } from "@/lib/env"
 import { languageShares } from "@/lib/github/rank"
 import { buildProjects } from "@/lib/projects"
+import { showroomSites } from "@/lib/studio/captures"
 
 import type { SiteContent } from "@/lib/content/schema"
 import type { GithubData } from "@/lib/github/types"
@@ -21,6 +22,7 @@ const Experience = dynamic(() => import("@/components/site/experience").then((m)
 const Ledger = dynamic(() => import("@/components/site/ledger").then((m) => m.Ledger))
 const Playground = dynamic(() => import("@/components/site/playground").then((m) => m.Playground))
 const Showcase = dynamic(() => import("@/components/site/showcase").then((m) => m.Showcase))
+const LiveSites = dynamic(() => import("@/components/site/live-sites").then((m) => m.LiveSites))
 const Toolkit = dynamic(() => import("@/components/site/toolkit").then((m) => m.Toolkit))
 
 /** The whole home page for a given content + GitHub snapshot (used by / and the admin preview). */
@@ -28,6 +30,7 @@ export function HomeView({ content, github }: { content: SiteContent; github: Gi
   const { profile, sections } = content
   const projects = buildProjects(content, github)
   const lead = projects.find((p) => p.slug === "corso-velle") ?? projects.find((p) => p.featured) ?? projects[0]
+  const liveSites = showroomSites(content.projects)
   const ownRepos = github.repos.filter((r) => !r.fork)
   const languages = languageShares(ownRepos)
   const experience = visible(content.experience)
@@ -79,6 +82,9 @@ export function HomeView({ content, github }: { content: SiteContent; github: Gi
       </Suspense>
       <Suspense>
         {sections.work && projects.length > 0 && <Work projects={projects} categories={content.categories} />}
+      </Suspense>
+      <Suspense>
+        {sections.work && liveSites.length > 0 && <LiveSites sites={liveSites} />}
       </Suspense>
       <Suspense>
         {sections.showcase && lead && <Showcase project={lead} />}

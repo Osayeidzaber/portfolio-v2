@@ -43,7 +43,7 @@ describe("invoice ledger tools", () => {
 describe("studio portfolio curation", () => {
   it("preserves legacy selection and lets the owner include, exclude and reorder projects", () => {
     const content = siteContentSchema.parse(site)
-    expect(studioProjects(content.projects)).toHaveLength(4)
+    expect(studioProjects(content.projects)).toHaveLength(5)
     content.projects[0].studio = false
     const arz = content.projects.find((project) => project.slug === "arz")!
     arz.studio = true

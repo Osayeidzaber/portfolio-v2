@@ -83,6 +83,23 @@
       "hidden": false
     },
     {
+      "slug": "dhaka-chronicles",
+      "title": "Dhaka Chronicles",
+      "repo": "",
+      "description": "A news website from Dhaka, with sections for national news, politics, the city, business, sports and entertainment.",
+      "body": "Dhaka Chronicles publishes journalism from Dhaka. The site is built on Next.js, with a featured story, a latest feed, section pages, a most-read list, search, a team page and a staff sign-in for the newsroom.",
+      "category": "Full-stack",
+      "tech": [
+        "Next.js"
+      ],
+      "liveUrl": "https://dhakachronicles.com/en",
+      "thumbnail": "/media/dhaka-chronicles-live.1696a9b239.jpg",
+      "gallery": [],
+      "featured": true,
+      "studio": true,
+      "hidden": false
+    },
+    {
       "slug": "tajwater",
       "title": "TajWater",
       "repo": "Osayeidzaber/tajwater",

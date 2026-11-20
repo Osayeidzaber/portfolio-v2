@@ -5,7 +5,9 @@ import type { ReactNode } from "react"
 
 import AnimatedContent from "@/components/AnimatedContent"
 import { ContainerScroll } from "@/components/ui/container-scroll-animation"
+import { DualWindow } from "@/components/studio/showroom"
 import type { ProjectView } from "@/lib/projects"
+import { siteCaptures } from "@/lib/studio/captures"
 import { useReducedMotion } from "@/lib/motion/hooks"
 
 const fmt = (iso: string) =>
@@ -88,6 +90,17 @@ export function CaseStudy({
       )}
 
       <div className="gutter flex flex-col gap-16 pb-24">
+        {project.liveUrl && siteCaptures[project.slug] && (
+          <section aria-labelledby="browse-title" className="relative z-10 flex flex-col gap-6">
+            <div className="folio flex flex-wrap justify-between gap-3 border-t border-rule pt-4">
+              <span id="browse-title">Browse the homepage</span>
+              <span>Captured from production · scroll inside</span>
+            </div>
+            <div className="oz-case-window !m-0">
+              <DualWindow site={{ slug: project.slug, title: project.title, category: project.category, description: project.description, tech: project.tech, liveUrl: project.liveUrl, capture: siteCaptures[project.slug] }} />
+            </div>
+          </section>
+        )}
         <dl className="grid border-y border-rule sm:grid-cols-2 lg:grid-cols-4">
           {[
             { k: "Stack", v: project.tech.join(", ") || "—" },
