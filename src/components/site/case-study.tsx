@@ -179,6 +179,13 @@ export function CaseStudy({
           </ul>
         )}
 
+        <div className="grid gap-6 rounded-[var(--radius-media)] border border-rule p-8 md:grid-cols-[1fr_auto] md:items-center md:p-10">
+          <p className="text-[clamp(26px,3vw,40px)] font-bold leading-tight tracking-[-0.03em]">
+            Want something like this <span className="aside font-normal">for your project?</span>
+          </p>
+          <Link href="/contact" className="pill pill-solid h-14 px-8 text-lg">Start a conversation ↗</Link>
+        </div>
+
         {next && (
           <Link href={`/work/${next.slug}`} className="group flex flex-wrap items-end justify-between gap-4 border-t border-rule pt-8">
             <span className="folio">Next case</span>

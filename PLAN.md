@@ -284,3 +284,11 @@ bypass the cached Tailwind compiler; dev filesystem caching is disabled as well.
   it via `pnpm hash-password` → env var.
 - Achievements and some roles are unknown; they are editable placeholders that never render
   publicly while flagged `placeholder: true`.
+
+## Contact page & studio domain (2026-11-23)
+
+- [x] `/contact` page: Resend-backed enquiry form (honeypot, per-IP limit, mailto fallback), live Dhaka clock, direct email + links.
+- [x] Studio enquiry form sends through the same action (`src/lib/enquiry.ts`).
+- [x] `ozstudio.cc` serves `/oz-studio` at its root via `src/proxy.ts`; studio canonicals use `NEXT_PUBLIC_STUDIO_URL`.
+- [ ] Add `ozstudio.cc` + `www.ozstudio.cc` to the Vercel project domains.
+- [ ] e2e coverage for `/contact` and the studio host rewrite.

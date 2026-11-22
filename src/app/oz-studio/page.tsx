@@ -3,7 +3,7 @@ import Image from "next/image"
 import Link from "next/link"
 
 import { getContent } from "@/lib/content/read"
-import { siteUrl } from "@/lib/env"
+import { siteUrl, studioUrl } from "@/lib/env"
 import { StudioHeader } from "@/components/studio/header"
 import { ProjectCollection } from "@/components/studio/project-collection"
 import { ProjectEnquiry } from "@/components/studio/project-enquiry"
@@ -15,8 +15,8 @@ import "./theme.css"
 export const metadata: Metadata = {
   title: { absolute: "OZ Studio — Independent design & development" },
   description: "The independent studio of Osayeed Zaber. Websites, Shopify storefronts, and the systems behind them. Based in Dhaka, working on the web.",
-  alternates: { canonical: "/oz-studio" },
-  openGraph: { title: "OZ Studio", description: "Independent by design. Websites, storefronts, and the systems behind them.", url: `${siteUrl}/oz-studio`, images: ["/oz-studio/opengraph-image"] },
+  alternates: { canonical: studioUrl },
+  openGraph: { title: "OZ Studio", description: "Independent by design. Websites, storefronts, and the systems behind them.", url: studioUrl, images: ["/oz-studio/opengraph-image"] },
   twitter: { card: "summary_large_image", images: ["/oz-studio/opengraph-image"] },
 }
 
@@ -52,10 +52,10 @@ export default async function OzStudioPage() {
       {live.length > 0 && <section id="oz-live" className="oz-showroom-section" aria-labelledby="oz-live-title"><div className="oz-section-heading"><div><p className="oz-label">01 / LIVE IN PRODUCTION</p><h2 id="oz-live-title">Don’t take our word.<br /><em>Browse it.</em></h2></div><p>Real homepages, captured from the live sites.<br />Scroll inside the window, switch to phone, then open it live.</p></div><Showroom sites={live} /></section>}
       <section id="oz-work" className="oz-section" aria-labelledby="oz-work-title"><div className="oz-section-heading"><div><p className="oz-label">02 / SELECTED WORK</p><h2 id="oz-work-title">Proof in the <em>making.</em></h2></div><p>Selected projects by Osayeed.<br />The foundation of a new studio.</p></div><ProjectCollection projects={projects} /></section>
       <section id="oz-services" className="oz-section oz-practice" aria-labelledby="oz-services-title"><div className="oz-section-heading"><div><p className="oz-label">03 / THE PRACTICE</p><h2 id="oz-services-title">From first sketch<br />to <em>what’s next.</em></h2></div><p>Design and development, together.<br />One person close to the whole project.</p></div>{services.map((service) => <article className="oz-service" key={service.number}><span className="oz-label">/{service.number}</span><h3>{service.name}</h3><div><p>{service.description}</p><span className="oz-label">{service.tags}</span></div></article>)}</section>
-      <section id="oz-about" className="oz-section oz-about" aria-labelledby="oz-about-title"><div><p className="oz-label">04 / THE PERSON BEHIND THE MARK</p><h2 id="oz-about-title">Independent<br />by <em>design.</em></h2></div><div className="oz-about-copy"><p>OZ Studio is my independent design and development practice. I’m Osayeed, a full-stack developer based in Dhaka, building across the web and Shopify.</p><p>I like being close to the whole thing: understanding what needs to work, shaping how it feels, and writing the code that brings it together. The studio gives that work a home of its own.</p><Link href="/" className="oz-text-link">Meet the person behind the studio ↗</Link></div></section>
+      <section id="oz-about" className="oz-section oz-about" aria-labelledby="oz-about-title"><div><p className="oz-label">04 / THE PERSON BEHIND THE MARK</p><h2 id="oz-about-title">Independent<br />by <em>design.</em></h2></div><div className="oz-about-copy"><p>OZ Studio is my independent design and development practice. I’m Osayeed, a full-stack developer based in Dhaka, building across the web and Shopify.</p><p>I like being close to the whole thing: understanding what needs to work, shaping how it feels, and writing the code that brings it together. The studio gives that work a home of its own.</p><a href={siteUrl} className="oz-text-link">Meet the person behind the studio ↗</a></div></section>
       <section id="oz-process" className="oz-section" aria-labelledby="oz-process-title"><div className="oz-section-heading"><div><p className="oz-label">05 / HOW WE’LL WORK</p><h2 id="oz-process-title">Four steps.<br /><em>No surprises.</em></h2></div><p>Clear stages, regular check-ins,<br />and a proper handover at the end.</p></div><ol className="oz-steps">{steps.map((step, i) => <li key={step.name}><span className="oz-label">{String(i + 1).padStart(2, "0")}</span><div><h3>{step.name}</h3><p>{step.description}</p></div></li>)}</ol></section>
       <section id="oz-contact" className="oz-contact" aria-labelledby="oz-contact-title"><p className="oz-label">06 / THE NEXT THING STARTS HERE</p><h2 id="oz-contact-title">Something<br />on your <em>mind?</em></h2><div className="oz-contact-bottom"><p>A new business. A better storefront.<br />An idea you’re ready to build. Let’s talk.</p><a href={`mailto:${content.profile.email}?subject=OZ%20Studio%20project%20enquiry`} className="oz-contact-email">{content.profile.email}<span aria-hidden>↗</span></a></div><ProjectEnquiry email={content.profile.email} /></section>
     </main>
-    <footer className="oz-footer"><Link href="/oz-studio" className="oz-wordmark">OZ<span>STUDIO</span></Link><p>An independent practice by Osayeed Zaber.</p><nav aria-label="Studio footer"><Link href="/">Personal portfolio ↗</Link><Link href="/admin/oz-studio">Studio workspace ↗</Link></nav></footer>
+    <footer className="oz-footer"><Link href="/oz-studio" className="oz-wordmark">OZ<span>STUDIO</span></Link><p>An independent practice by Osayeed Zaber · <a href={studioUrl}>{studioUrl.replace("https://", "")}</a></p><nav aria-label="Studio footer"><a href={siteUrl}>Personal portfolio ↗</a><Link href="/admin/oz-studio">Studio workspace ↗</Link></nav></footer>
   </div>
 }

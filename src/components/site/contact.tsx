@@ -52,6 +52,7 @@ export function Contact({ profile, contact }: { profile: SiteContent["profile"];
           <a href={`mailto:${profile.email}`} className="pill pill-solid h-16 px-8 text-[clamp(16px,2vw,20px)]">
             {profile.email}
           </a>
+          <a href="/contact" className="pill pill-line h-16 px-7 text-[18px]">Write a message ↗</a>
           <button type="button" onClick={copy} className="pill pill-line h-16 px-7 text-[18px]">
             {copied === "done" ? "Copied ✓" : copied === "failed" ? "Press ⌘C / Ctrl+C" : "Copy email"}
           </button>

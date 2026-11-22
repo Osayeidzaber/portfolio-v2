@@ -21,7 +21,7 @@ export function LiveSites({ sites }: { sites: ShowroomSite[] }) {
       </div>
       <Showroom sites={sites} caseBase="/work" />
       <Link
-        href="/oz-studio"
+        href="https://ozstudio.cc"
         className="group grid items-center gap-10 rounded-[28px] border border-rule bg-[#0a0a0a] p-8 sm:p-14 lg:grid-cols-[1.2fr_1fr]"
       >
         <span className="flex flex-col gap-6">

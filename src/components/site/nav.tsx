@@ -83,7 +83,7 @@ export function Nav({
     }
   }, [open, close])
 
-  const href = (id: string) => (onHome ? `#${id}` : `/#${id}`)
+  const href = (id: string) => (id === "contact" ? "/contact" : onHome ? `#${id}` : `/#${id}`)
   const primary = items.filter((i) => ["work", "about", "ledger", "play", "contact"].includes(i.id))
   // Intermediate chapters belong to the preceding primary item; never unmount the
   // shared indicator just because Toolkit or Experience crosses the viewport.
@@ -91,7 +91,7 @@ export function Nav({
   const primaryIds = new Set(primary.map((item) => item.id))
   const activePrimary = onHome
     ? items.slice(0, activeIndex + 1).findLast((item) => primaryIds.has(item.id))?.id
-    : pathname.startsWith("/work/") ? "work" : undefined
+    : pathname.startsWith("/work/") ? "work" : pathname === "/contact" ? "contact" : undefined
 
   return (
     <>

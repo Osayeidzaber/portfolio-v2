@@ -36,3 +36,6 @@ export const canPublish = () => Boolean(env.contentRepo && env.contentToken)
 
 /** True when login is possible (hash + session secret present). */
 export const canLogin = () => Boolean(env.adminPasswordHash && env.sessionSecret.length >= 32)
+
+/** The studio's own domain; ozstudio.cc serves /oz-studio at its root (see src/proxy.ts). */
+export const studioUrl = normalizeSiteUrl(process.env.NEXT_PUBLIC_STUDIO_URL || "https://ozstudio.cc")

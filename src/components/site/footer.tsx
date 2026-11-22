@@ -42,7 +42,7 @@ export function Footer({
       <div className="grid gap-8 border-b border-rule pb-12 md:grid-cols-[1fr_auto] md:items-end">
         <div>
           <p className="folio mb-6">End of the page. Start of a conversation.</p>
-          <Link href="/#contact" className="group block w-fit text-[clamp(48px,8vw,132px)] font-bold leading-[.95] tracking-[-.055em]">
+          <Link href="/contact" className="group block w-fit text-[clamp(48px,8vw,132px)] font-bold leading-[.95] tracking-[-.055em]">
             Have something<br /><span className="aside">in mind?</span><span className="ml-4 inline-block transition-transform duration-500 group-hover:-translate-y-2 group-hover:translate-x-2">↗</span>
           </Link>
         </div>
@@ -51,8 +51,8 @@ export function Footer({
       <div className="folio flex flex-wrap justify-between gap-8">
         <nav aria-label="Footer" className="flex flex-col gap-2.5">
           <span className="!text-paper">Index</span>
-          {items.slice(0, 5).map((i) => (
-            <a key={i.id} href={`/#${i.id}`} className="flex min-h-11 items-center gap-4 hover:!text-paper">
+          {[...items.slice(0, 4), ...items.filter((i) => i.id === "contact")].map((i) => (
+            <a key={i.id} href={i.id === "contact" ? "/contact" : `/#${i.id}`} className="flex min-h-11 items-center gap-4 hover:!text-paper">
               <span className="text-dust">{i.folio}</span> {i.label}
             </a>
           ))}
@@ -69,7 +69,7 @@ export function Footer({
           <span className="!text-paper">From Dhaka, with intention.</span>
           <span className="max-w-56 normal-case !tracking-normal text-sm leading-relaxed">Designed, built and continually tinkered with by {name}.</span>
           <Link href="/#play" className="flex min-h-11 items-center hover:!text-paper">Try the workbench ↗</Link>
-          <Link href="/oz-studio" className="flex min-h-11 items-center hover:!text-paper">OZ Studio · Design & development ↗</Link>
+          <a href="https://ozstudio.cc" className="flex min-h-11 items-center hover:!text-paper">OZ Studio · ozstudio.cc ↗</a>
           <EffectsToggle />
         </div>
         <button

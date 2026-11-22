@@ -326,3 +326,6 @@
 .oz-recovery { padding:12px 16px; margin:0 0 18px; }
 .oz-recovery .oz-check { min-height:36px; margin-bottom:2px; }
 .oz-recovery p { margin-bottom:4px; }
+.oz-hp { position:absolute; left:-10000px; width:1px; height:1px; overflow:hidden; }
+.oz-field-error { color:#f2f2f2; font-size:12px; line-height:1.5; }
+.oz-enquiry-form [aria-invalid=true] { border-color:#f2f2f2 !important; }

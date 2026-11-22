@@ -8,6 +8,7 @@ import { ProjectStory } from "@/components/site/project-story"
 import { StudioHeader } from "@/components/studio/header"
 import { studioProjects } from "@/lib/studio/portfolio"
 import { getContent } from "@/lib/content/read"
+import { studioUrl } from "@/lib/env"
 import { getProjectReadme } from "@/lib/github/data"
 import { DualWindow } from "@/components/studio/showroom"
 import { hostOf, siteCaptures } from "@/lib/studio/captures"
@@ -24,7 +25,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/oz-studio/work/[slug]">): Promise<Metadata> {
   const { project } = await projectBySlug((await params).slug)
   if (!project) return { title: "Project not found", robots: { index: false } }
-  return { title: { absolute: `${project.title} — Selected work / OZ Studio` }, description: project.description, alternates: { canonical: `/oz-studio/work/${project.slug}` }, openGraph: { title: `${project.title} / OZ Studio`, description: project.description, url: `/oz-studio/work/${project.slug}`, images: project.thumbnail ? [project.thumbnail] : ["/oz-studio/opengraph-image"] } }
+  return { title: { absolute: `${project.title} — Selected work / OZ Studio` }, description: project.description, alternates: { canonical: `${studioUrl}/work/${project.slug}` }, openGraph: { title: `${project.title} / OZ Studio`, description: project.description, url: `${studioUrl}/work/${project.slug}`, images: project.thumbnail ? [project.thumbnail] : ["/oz-studio/opengraph-image"] } }
 }
 async function Project({ params }: Pick<PageProps<"/oz-studio/work/[slug]">, "params">) {
   const { content, project } = await projectBySlug((await params).slug)
